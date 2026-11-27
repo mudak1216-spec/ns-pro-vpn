@@ -1,2 +1,1 @@
-# NS Pro VPN
-Modern multi-protocol SSH / SSL / HTTP Proxy / SlowDNS Tunneling VPN Client for Android.
+[![Build APK](https://github.com/mudak1216-spec/ns-pro-vpn/actions/workflows/build.yml/badge.svg)](https://github.com/mudak1216-spec/ns-pro-vpn/actions/workflows/build.yml)
