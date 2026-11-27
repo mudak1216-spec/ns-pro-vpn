@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayoutMain"
+	android:layout_height="match_parent"
+	android:layout_width="match_parent"
+	android:fitsSystemWindows="true"
+	tools:openDrawer="start">
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:orientation="vertical"
+		android:background="@color/colorPrimaryBackground">
+
+		<include
+			android:layout_height="wrap_content"
+			android:layout_width="match_parent"
+			layout="@layout/toolbar_main"/>
+
+		<android.support.v4.widget.DrawerLayout
+			android:id="@+id/drawerLayout"
+			android:layout_height="match_parent"
+			android:layout_width="match_parent">
+
+			<include
+				layout="@layout/activity_main"/>
+
+			<!-- Right Slide Logs Drawer -->
+			<LinearLayout
+				android:id="@+id/activity_mainLogsDrawerLinear"
+				android:layout_width="320dp"
+				android:layout_height="match_parent"
+				android:orientation="vertical"
+				android:layout_gravity="end"
+				android:padding="10dp"
+				android:background="@color/colorSecondaryBackground">
+
+				<TextView
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:text="CONNECTION LOGS"
+					android:textSize="13sp"
+					android:textStyle="bold"
+					android:textColor="@color/colorAccent"
+					android:paddingBottom="8dp"/>
+
+				<View
+					android:layout_width="match_parent"
+					android:layout_height="1dp"
+					android:background="#3364748B"
+					android:layout_marginBottom="6dp"/>
+
+				<android.support.v7.widget.RecyclerView
+					android:id="@+id/recyclerDrawerView"
+					android:gravity="start"
+					android:textColor="@color/colorText"
+					android:layout_width="fill_parent"
+					android:layout_height="match_parent" />
+
+			</LinearLayout>
+
+		</android.support.v4.widget.DrawerLayout>
+
+	</LinearLayout>
+
+</RelativeLayout>

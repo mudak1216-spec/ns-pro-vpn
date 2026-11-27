@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:fillViewport="true">
+
+	<LinearLayout
+		android:id="@+id/activity_mainLinearLayout"
+		android:focusable="true"
+		android:focusableInTouchMode="true"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:padding="14dp"
+		android:paddingBottom="40dp"
+		android:orientation="vertical">
+
+		<!-- Hero Status & Primary Action Card -->
+		<android.support.v7.widget.CardView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:cardBackgroundColor="@color/colorSecondaryBackground"
+			app:cardCornerRadius="16dp"
+			app:cardElevation="3dp"
+			android:layout_marginBottom="12dp">
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				android:padding="16dp"
+				android:gravity="center_horizontal">
+
+				<LinearLayout
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:orientation="horizontal"
+					android:gravity="center_vertical"
+					android:background="@drawable/bg_status_pill"
+					android:paddingLeft="14dp"
+					android:paddingRight="14dp"
+					android:paddingTop="5dp"
+					android:paddingBottom="5dp"
+					android:layout_marginBottom="10dp">
+
+					<ImageView
+						android:layout_width="16dp"
+						android:layout_height="16dp"
+						android:src="@drawable/ic_wifi_tethering_black_24dp"
+						app:tint="@color/colorAccent"
+						android:layout_marginRight="6dp"/>
+
+					<TextView
+						android:id="@+id/tvConnectionStatusBadge"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="STATUS: READY"
+						android:textSize="12sp"
+						android:textStyle="bold"
+						android:textColor="@color/colorAccent"/>
+
+				</LinearLayout>
+
+				<Button
+					android:id="@+id/activity_starterButtonMain"
+					android:layout_width="match_parent"
+					android:layout_height="54dp"
+					android:background="@drawable/button_blue"
+					android:textColor="#FFFFFF"
+					android:textSize="16sp"
+					android:textStyle="bold"
+					android:letterSpacing="0.06"
+					android:text="@string/start"/>
+
+			</LinearLayout>
+
+		</android.support.v7.widget.CardView>
+
+		<!-- Tunnel Mode Selector Card -->
+		<android.support.v7.widget.CardView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:cardBackgroundColor="@color/colorSecondaryBackground"
+			app:cardCornerRadius="16dp"
+			app:cardElevation="3dp"
+			android:layout_marginBottom="12dp">
+
+			<LinearLayout
+				android:orientation="vertical"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:padding="14dp"
+				android:id="@+id/locker_type">
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="TUNNEL PROTOCOL"
+					android:textSize="12sp"
+					android:textStyle="bold"
+					android:textColor="@color/colorAccent"
+					android:layout_marginBottom="8dp"/>
+
+				<LinearLayout
+					android:orientation="horizontal"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content">
+
+					<RadioButton
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1.0"
+						android:textSize="12sp"
+						android:textStyle="bold"
+						android:id="@+id/radio_direct"
+						android:text="SSH DIRECT"/>
+
+					<RadioButton
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1.0"
+						android:textSize="12sp"
+						android:textStyle="bold"
+						android:id="@+id/radio_ssh"
+						android:text="SSH + HTTP"/>
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:orientation="horizontal"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp">
+
+					<RadioButton
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1.0"
+						android:textSize="12sp"
+						android:textStyle="bold"
+						android:id="@+id/radio_ssl"
+						android:text="SSL/TLS"/>
+
+					<RadioButton
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1.0"
+						android:textSize="12sp"
+						android:textStyle="bold"
+						android:id="@+id/radio_sslprox"
+						android:text="SSL + PROXY"/>
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:orientation="horizontal"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="8dp">
+
+					<RadioButton
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1.0"
+						android:textSize="12sp"
+						android:textStyle="bold"
+						android:id="@+id/radio_sslpay"
+						android:text="SSL + PAYLOAD"/>
+
+					<RadioButton
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:layout_weight="1.0"
+						android:textSize="12sp"
+						android:textStyle="bold"
+						android:id="@+id/radio_slowdns"
+						android:text="SLOW DNS"/>
+
+				</LinearLayout>
+
+			</LinearLayout>
+
+		</android.support.v7.widget.CardView>
+
+		<!-- Custom Payload Switch Card -->
+		<android.support.v7.widget.CardView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:cardBackgroundColor="@color/colorSecondaryBackground"
+			app:cardCornerRadius="16dp"
+			app:cardElevation="3dp"
+			android:layout_marginBottom="12dp"
+			android:id="@+id/cview">
+
+			<LinearLayout
+				android:orientation="horizontal"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:gravity="center_vertical"
+				android:padding="14dp">
+
+				<ImageView
+					android:layout_width="20dp"
+					android:layout_height="20dp"
+					android:src="@drawable/ic_mode_edit_black_24dp"
+					app:tint="@color/colorAccent"
+					android:layout_marginRight="10dp"/>
+
+				<Switch
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:text="Custom Payload"
+					android:textStyle="bold"
+					android:id="@+id/activity_mainCustomPayloadSwitch"/>
+
+			</LinearLayout>
+
+		</android.support.v7.widget.CardView>
+
+		<!-- Payload, Remote Proxy & SNI Configuration Card -->
+		<LinearLayout
+			android:layout_height="wrap_content"
+			android:layout_width="match_parent"
+			android:id="@+id/view_all_layout"
+			android:orientation="vertical">
+
+			<android.support.v7.widget.CardView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				app:cardBackgroundColor="@color/colorSecondaryBackground"
+				app:cardCornerRadius="16dp"
+				app:cardElevation="3dp"
+				android:id="@+id/activity_mainInputPayloadLinearLayout"
+				android:layout_marginBottom="12dp">
+
+				<LinearLayout
+					android:layout_height="wrap_content"
+					android:layout_width="match_parent"
+					android:padding="12dp"
+					android:orientation="vertical">
+
+					<LinearLayout
+						android:id="@+id/payload_menu"
+						android:layout_height="wrap_content"
+						android:layout_width="match_parent"
+						android:orientation="vertical">
+
+						<android.support.design.widget.TextInputLayout
+							android:layout_width="match_parent"
+							android:layout_height="wrap_content">
+
+							<android.support.design.widget.TextInputEditText
+								android:id="@+id/activity_mainInputPayloadEditText"
+								android:inputType="textMultiLine|textLongMessage"
+								android:layout_width="match_parent"
+								android:layout_height="wrap_content"
+								android:textSize="13sp"
+								android:textColor="@color/colorText"
+								android:hint="@string/payload"/>
+
+						</android.support.design.widget.TextInputLayout>
+
+					</LinearLayout>
+
+					<!-- Remote Proxy Row -->
+					<LinearLayout
+						android:foreground="?android:attr/selectableItemBackground"
+						android:id="@+id/activity_mainInputProxyLayout"
+						android:layout_height="wrap_content"
+						android:layout_width="match_parent"
+						android:orientation="horizontal"
+						android:visibility="visible"
+						android:padding="8dp"
+						android:gravity="center_vertical">
+
+						<LinearLayout
+							android:layout_height="wrap_content"
+							android:layout_width="0dp"
+							android:layout_weight="1"
+							android:orientation="vertical">
+
+							<TextView
+								android:layout_height="wrap_content"
+								android:layout_width="wrap_content"
+								android:text="@string/proxy_remote"
+								android:textSize="12sp"
+								android:textColor="@color/colorAccent"
+								android:textStyle="bold"/>
+
+							<TextView
+								android:id="@+id/activity_mainProxyText"
+								android:layout_height="wrap_content"
+								android:layout_width="wrap_content"
+								android:textSize="14sp"
+								android:text="@string/no_value"/>
+
+						</LinearLayout>
+
+						<ImageView
+							app:tint="@color/colorAccent"
+							android:layout_height="24dp"
+							android:layout_width="24dp"
+							android:src="@drawable/ic_mode_edit_black_24dp"/>
+
+					</LinearLayout>
+
+					<!-- Custom SNI Row -->
+					<LinearLayout
+						android:id="@+id/ViewGone"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:visibility="gone">
+
+						<LinearLayout
+							android:foreground="?android:attr/selectableItemBackground"
+							android:clickable="true"
+							android:id="@+id/cmods_snilayout"
+							android:layout_height="wrap_content"
+							android:layout_width="match_parent"
+							android:orientation="horizontal"
+							android:padding="8dp"
+							android:gravity="center_vertical"
+							android:visibility="gone">
+
+							<LinearLayout
+								android:layout_height="wrap_content"
+								android:layout_width="0dp"
+								android:layout_weight="1"
+								android:orientation="vertical">
+
+								<TextView
+									android:textStyle="bold"
+									android:textSize="12sp"
+									android:textColor="@color/colorAccent"
+									android:layout_height="wrap_content"
+									android:layout_width="wrap_content"
+									android:text="Custom SNI / Bug Host"/>
+
+								<TextView
+									android:id="@+id/cmods_snitext"
+									android:layout_height="wrap_content"
+									android:layout_width="wrap_content"
+									android:textSize="14sp"
+									android:text="@string/no_value"/>
+
+							</LinearLayout>
+
+							<ImageView
+								app:tint="@color/colorAccent"
+								android:layout_height="24dp"
+								android:layout_width="24dp"
+								android:src="@drawable/ic_mode_edit_black_24dp"/>
+
+						</LinearLayout>
+
+					</LinearLayout>
+
+				</LinearLayout>
+
+			</android.support.v7.widget.CardView>
+
+		</LinearLayout>
+
+		<!-- Config Note Banner -->
+		<LinearLayout
+			android:id="@+id/activity_mainMensagemConfigLinearLayout"
+			android:layout_height="wrap_content"
+			android:layout_width="match_parent"
+			android:orientation="vertical"
+			android:background="@drawable/background_rounded"
+			android:padding="12dp"
+			android:visibility="gone">
+
+			<TextView
+				android:id="@+id/activity_mainMensagemConfigTextView"
+				android:layout_height="wrap_content"
+				android:layout_width="wrap_content"
+				android:textSize="13sp"
+				android:autoLink="web"/>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+</ScrollView>
